@@ -1,0 +1,102 @@
+//AND GATE...............
+module andd(input a,b,output reg y);
+    assign y=a&b;
+endmodule
+
+//TESTBENCH
+
+module and_tb();
+   reg a,b;
+   wire y;
+   andd dut(.a(a),.b(b),.y(y));
+
+   task and_selfcheck(input int a_sel,input int b_sel);   //task written for self checking mechanism.............
+       int y_sel;
+       a=a_sel;
+       b=b_sel;
+       y_sel=a_sel&b_sel;
+       #1;
+
+       if(y_sel==y)
+          $display("MATCHED");
+       else
+          $display("MISMATCHED");
+   endtask
+   
+   initial 
+          begin 
+             and_selfcheck(1,0);
+             and_selfcheck(0,0);
+             and_selfcheck(1,1);
+             and_selfcheck(0,1);
+          end
+endmodule
+
+
+//OR GATE...............
+module org(input a,b,output reg y);
+    assign y=a|b;
+endmodule
+
+//TESTBENCH
+
+module and_tb();
+   reg a,b;
+   wire y;
+   org dut(.a(a),.b(b),.y(y));
+
+   task and_selfcheck(input int a_sel,input int b_sel);   //task written for self checking mechanism.............
+       int y_sel;
+       a=a_sel;
+       b=b_sel;
+       y_sel=a_sel|b_sel;
+       #1;
+
+       if(y_sel==y)
+          $display("MATCHED");
+       else
+          $display("MISMATCHED");
+   endtask
+   
+   initial 
+          begin 
+             and_selfcheck(1,0);
+             and_selfcheck(0,0);
+             and_selfcheck(1,1);
+             and_selfcheck(0,1);
+          end
+endmodule
+
+//XOR GATE...............
+module xorg(input a,b,output reg y);
+    assign y=a^b;
+endmodule
+
+//TESTBENCH
+
+module and_tb();
+   reg a,b;
+   wire y;
+   org dut(.a(a),.b(b),.y(y));
+
+   task and_selfcheck(input int a_sel,input int b_sel);   //task written for self checking mechanism.............
+       int y_sel;
+       a=a_sel;
+       b=b_sel;
+       y_sel=a_sel^b_sel;
+       #1;
+
+       if(y_sel==y)
+          $display("MATCHED");
+       else
+          $display("MISMATCHED");
+   endtask
+   
+   initial 
+          begin 
+             and_selfcheck(1,0);
+             and_selfcheck(0,0);
+             and_selfcheck(1,1);
+             and_selfcheck(0,1);
+          end
+endmodule
